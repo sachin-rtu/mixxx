@@ -851,7 +851,10 @@ void PlaylistDAO::removeTracksFromPlaylistInner(int playlistId, int position) {
         LOG_FAILED_QUERY(query);
     }
 
-    m_playlistsTrackIsIn.remove(trackId, playlistId);
+    const auto it = m_playlistsTrackIsIn.constFind(trackId, playlistId);
+    if (it != m_playlistsTrackIsIn.constEnd()) {
+        constErase(&m_playlistsTrackIsIn, it);
+    }
 
     emit trackRemoved(playlistId, trackId, position);
     if (getHiddenType(playlistId) == PLHT_SET_LOG) {
